@@ -1,0 +1,30 @@
+<resources>
+
+    <dimen name="activity_padding">16dp</dimen>
+    <dimen name="large_padding">24dp</dimen>
+    <dimen name="medium_padding">12dp</dimen>
+    <dimen name="small_padding">8dp</dimen>
+    <dimen name="tiny_padding">4dp</dimen>
+
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_elevation">4dp</dimen>
+    <dimen name="card_margin">8dp</dimen>
+
+
+    <dimen name="text_large">24sp</dimen>
+    <dimen name="text_medium">18sp</dimen>
+    <dimen name="text_small">14sp</dimen>
+    <dimen name="text_tiny">12sp</dimen>
+
+
+    <dimen name="expression_text_size">24sp</dimen>
+    <dimen name="result_text_size">32sp</dimen>
+    <dimen name="button_text_size">18sp</dimen>
+    <dimen name="button_margin">4dp</dimen>
+
+    <dimen name="icon_size_large">64dp</dimen>
+    <dimen name="icon_size_medium">48dp</dimen>
+    <dimen name="icon_size_small">32dp</dimen>
+
+    <dimen name="weather_card_height">120dp</dimen>
+</resources>
