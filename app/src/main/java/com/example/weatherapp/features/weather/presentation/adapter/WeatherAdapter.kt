@@ -42,9 +42,6 @@ class WeatherAdapter(
                 tvDescription.text = weather.description
                 tvFeelsLike.text = "Ощущается как ${weather.feelsLike}°C"
 
-                // val iconRes = getWeatherIcon(weather.condition)
-                // ivWeatherIcon.setImageResource(iconRes)
-
                 val cardColor = getTemperatureColor(weather.temperature)
                 val gradient = GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,

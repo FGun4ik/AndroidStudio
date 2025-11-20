@@ -13,22 +13,27 @@ class WeatherRepositoryImpl(
 ) : WeatherRepository {
 
     override suspend fun getWeatherForecast(): List<Weather> {
-        val response = api.getWeatherForecast()
-        return response.forecast.mapIndexed { index, forecast ->
-            Weather(
-                id = index.toLong(),
-                city = response.city.name,
-                country = response.city.country,
-                temperature = forecast.main.temperature.toInt(),
-                feelsLike = forecast.main.feelsLike.toInt(),
-                humidity = forecast.main.humidity,
-                pressure = forecast.main.pressure,
-                windSpeed = forecast.wind.speed,
-                description = forecast.weather.firstOrNull()?.description ?: "",
-                icon = forecast.weather.firstOrNull()?.icon ?: "",
-                date = formatDate(forecast.dateText),
-                condition = mapToWeatherCondition(forecast.weather.firstOrNull()?.main ?: "")
-            )
+        return try {
+            val response = api.getWeatherForecast()
+            response.forecast.mapIndexed { index, forecast ->
+                Weather(
+                    id = index.toLong(),
+                    city = response.city.name,
+                    country = response.city.country,
+                    temperature = forecast.main.temperature.toInt(),
+                    feelsLike = forecast.main.feelsLike.toInt(),
+                    humidity = forecast.main.humidity,
+                    pressure = forecast.main.pressure,
+                    windSpeed = forecast.wind.speed,
+                    description = forecast.weather.firstOrNull()?.description ?: "",
+                    icon = forecast.weather.firstOrNull()?.icon ?: "",
+                    date = formatDate(forecast.dateText),
+                    condition = mapToWeatherCondition(forecast.weather.firstOrNull()?.main ?: "")
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            throw e
         }
     }
 
@@ -44,7 +49,7 @@ class WeatherRepositoryImpl(
     }
 
     private fun mapToWeatherCondition(main: String): WeatherCondition {
-        return when (main.toLowerCase()) {
+        return when (main.lowercase()) {
             "clear" -> WeatherCondition.CLEAR
             "clouds" -> WeatherCondition.CLOUDS
             "rain" -> WeatherCondition.RAIN

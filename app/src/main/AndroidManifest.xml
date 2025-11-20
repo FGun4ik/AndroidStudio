@@ -13,17 +13,9 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.WeatherApp"
+        android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
-        <activity
-            android:name=".features.weather.presentation.ui.WeatherDetailActivity"
-            android:exported="false" />
-        <activity
-            android:name=".features.calculator.presentation.ui.CalculatorActivity"
-            android:exported="false" />
-        <activity
-            android:name=".features.weather.presentation.ui.WeatherActivity"
-            android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -32,6 +24,18 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".features.weather.presentation.ui.WeatherActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.weather.presentation.ui.WeatherDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".features.calculator.presentation.ui.CalculatorActivity"
+            android:exported="false" />
 
     </application>
 </manifest>

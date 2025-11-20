@@ -2,13 +2,11 @@ package com.example.weatherapp.features.weather.presentation.ui
 
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import androidx.activity.viewModels
-import androidx.lifecycle.lifecycleScope
+import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.weatherapp.databinding.ActivityWeatherBinding
 import com.example.weatherapp.features.weather.presentation.adapter.WeatherAdapter
 import com.example.weatherapp.features.weather.presentation.viewmodel.WeatherViewModel
-import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class WeatherActivity : AppCompatActivity() {
@@ -25,6 +23,8 @@ class WeatherActivity : AppCompatActivity() {
         setupToolbar()
         setupRecyclerView()
         setupObservers()
+
+        viewModel.loadWeather()
     }
 
     private fun setupToolbar() {
@@ -35,7 +35,6 @@ class WeatherActivity : AppCompatActivity() {
 
     private fun setupRecyclerView() {
         weatherAdapter = WeatherAdapter { weather ->
-            // Обработка нажатия на элемент
             WeatherDetailActivity.start(this, weather)
         }
 
@@ -46,24 +45,22 @@ class WeatherActivity : AppCompatActivity() {
     }
 
     private fun setupObservers() {
-        lifecycleScope.launch {
-            viewModel.weatherList.observe(this@WeatherActivity) { weatherList ->
-                weatherList?.let {
-                    weatherAdapter.submitList(it)
-                }
+        viewModel.weatherList.observe(this) { weatherList ->
+            weatherList?.let {
+                weatherAdapter.submitList(it)
             }
         }
 
-        lifecycleScope.launch {
-            viewModel.isLoading.observe(this@WeatherActivity) { isLoading ->
-                binding.progressBar.visibility = if (isLoading) android.view.View.VISIBLE else android.view.View.GONE
-            }
+        viewModel.isLoading.observe(this) { isLoading ->
+            binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
         }
 
-        lifecycleScope.launch {
-            viewModel.error.observe(this@WeatherActivity) { error ->
-                binding.tvError.visibility = if (error != null) android.view.View.VISIBLE else android.view.View.GONE
+        viewModel.error.observe(this) { error ->
+            if (error != null) {
+                binding.tvError.visibility = View.VISIBLE
                 binding.tvError.text = error
+            } else {
+                binding.tvError.visibility = View.GONE
             }
         }
     }
